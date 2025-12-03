@@ -1,0 +1,755 @@
+/**
+ * ============================================================================
+ * ROTASAPP - ESTILOS CSS (CASCADING STYLE SHEETS)
+ * ============================================================================
+ * 
+ * DESCRIÇÃO GERAL:
+ *     Este arquivo contém os estilos CSS customizados para a aplicação
+ *     RotasApp. O CSS define a aparência visual dos elementos HTML e SVG,
+ *     complementando o Bootstrap que já fornece estilos básicos.
+ * 
+ * CONCEITO: CSS (Cascading Style Sheets)
+ *     CSS é uma linguagem de estilização que define como os elementos HTML
+ *     são apresentados visualmente. "Cascading" (em cascata) significa que
+ *     estilos podem herdar de elementos pais e podem ser sobrescritos por
+ *     regras mais específicas.
+ * 
+ * ESTRUTURA CSS:
+ *     Seletor {
+ *         propriedade: valor;
+ *         propriedade: valor;
+ *     }
+ * 
+ *     - Seletor: Define quais elementos serão estilizados (ex: #id, .classe, tag)
+ *     - Propriedade: O que queremos mudar (ex: color, font-size, margin)
+ *     - Valor: Como queremos que seja (ex: red, 16px, 10px)
+ * 
+ * IMPLEMENTAÇÃO: Este arquivo é carregado no <head> do HTML via <link rel="stylesheet">.
+ * 
+ * CONEXÃO: O CSS trabalha em conjunto com o Bootstrap (estilos base) e com o
+ * JavaScript (que adiciona classes dinamicamente para destacar elementos).
+ * ============================================================================
+ */
+
+
+/* ============================================================================
+ * CONCEITO: RESET E ESTILOS GLOBAIS
+ * ============================================================================
+ * CONCEITO: Seletor Universal (*)
+ *     O asterisco (*) é um seletor universal que seleciona TODOS os elementos
+ *     da página. É útil para aplicar estilos globais ou resetar margens/paddings.
+ * 
+ * IMPLEMENTAÇÃO: Aqui usamos o seletor universal para garantir que não há
+ * margens e paddings inesperados que possam quebrar o layout.
+ * 
+ * CONEXÃO: Garante uma base consistente antes de aplicar estilos específicos.
+ * ============================================================================ */
+
+* {
+    /* CONCEITO: box-sizing: border-box
+     *     Por padrão, o tamanho de um elemento (width/height) não inclui padding
+     *     e border, o que pode causar problemas de layout. Com border-box, o
+     *     tamanho especificado INCLUI padding e border.
+     * 
+     * IMPLEMENTAÇÃO: Isso faz com que um elemento com width: 100px e padding: 10px
+     *     tenha exatamente 100px de largura total, não 120px (100 + 10 + 10).
+     * 
+     * CONEXÃO: Facilita o cálculo de tamanhos e evita que elementos ultrapassem
+     *     o container (muito útil com Bootstrap e layouts responsivos).
+     */
+    box-sizing: border-box;
+}
+
+/* ============================================================================
+ * CONCEITO: ESTILOS DO CORPO DA PÁGINA
+ * ============================================================================
+ * CONCEITO: Seletor de Tag (body)
+ *     Selecionar por nome de tag aplica estilos a todos os elementos daquele
+ *     tipo na página. 'body' seleciona o elemento <body> principal.
+ * 
+ * IMPLEMENTAÇÃO: Definimos estilos globais como fonte, cor de fundo e margem.
+ * 
+ * CONEXÃO: Esses estilos afetam toda a página, criando uma base visual agradável.
+ * ============================================================================ */
+
+body {
+    /* CONCEITO: font-family
+     *     Define a família de fontes a ser usada. Fornecemos várias opções
+     *     (font stack) para garantir que, se uma não estiver disponível, a
+     *     próxima seja usada.
+     * 
+     * IMPLEMENTAÇÃO: 
+     *     - -apple-system, BlinkMacSystemFont: Fontes do sistema em Mac/Windows
+     *     - "Segoe UI": Fonte moderna do Windows
+     *     - sans-serif: Fallback genérico (sem serifa)
+     * 
+     * CONEXÃO: Garante que a fonte seja legível e moderna em qualquer sistema.
+     */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    
+    /* CONCEITO: background-color
+     *     Define a cor de fundo da página. Usamos um tom suave de cinza claro
+     *     (#f8f9fa) que é o padrão do Bootstrap para melhor contraste.
+     * 
+     * IMPLEMENTAÇÃO: #f8f9fa é um código hexadecimal que representa uma cor
+     *     RGB em formato compacto (cada par de caracteres = R, G, B em hexadecimal).
+     * 
+     * CONEXÃO: Fornece um fundo neutro que não compete com o conteúdo principal.
+     */
+    background-color: #f8f9fa;
+    
+    /* CONCEITO: margin e padding
+     *     margin: espaço FORA do elemento (entre elementos)
+     *     padding: espaço DENTRO do elemento (entre borda e conteúdo)
+     * 
+     * IMPLEMENTAÇÃO: margin: 0 remove margens padrão do navegador.
+     * 
+     * CONEXÃO: Bootstrap já gerencia margens, mas é bom garantir que não há
+     *     margens padrão do navegador interferindo.
+     */
+    margin: 0;
+    padding: 0;
+    
+    /* CONCEITO: color
+     *     Define a cor padrão do texto. Usamos um cinza escuro (#212529) que
+     *     é legível e moderno.
+     * 
+     * IMPLEMENTAÇÃO: Esta cor será herdada por todos os elementos filhos que
+     *     não tenham sua própria cor definida.
+     * 
+     * CONEXÃO: Garante legibilidade do texto em toda a página.
+     */
+    color: #212529;
+}
+
+
+/* ============================================================================
+ * CONCEITO: ESTILOS DO SVG (MAPA)
+ * ============================================================================
+ * CONCEITO: Seletores de ID (#)
+ *     O símbolo # seleciona um elemento pelo seu atributo 'id'. IDs devem ser
+ *     únicos na página (apenas um elemento por ID).
+ * 
+ * IMPLEMENTAÇÃO: Estilizamos o SVG principal que contém o mapa de rotas.
+ * 
+ * CONEXÃO: O SVG é desenhado dinamicamente pelo JavaScript, mas precisamos
+ *     definir estilos base para que apareça corretamente.
+ * ============================================================================ */
+
+#mapa-svg {
+    /* CONCEITO: display: block
+     *     Por padrão, SVG é inline, o que pode causar espaços indesejados.
+     *     block faz com que o elemento se comporte como um bloco, ocupando
+     *     toda a largura disponível.
+     * 
+     * IMPLEMENTAÇÃO: Isso remove espaços ao redor do SVG.
+     * 
+     * CONEXÃO: Garante que o mapa SVG se alinha corretamente no container.
+     */
+    display: block;
+    
+    /* CONCEITO: width e max-width
+     *     width: 100% faz o SVG ocupar toda a largura do container pai.
+     *     max-width: 100% garante que não ultrapasse o container mesmo se o
+     *     viewBox definir dimensões maiores.
+     * 
+     * IMPLEMENTAÇÃO: Isso torna o SVG responsivo - se adapta ao tamanho da tela.
+     * 
+     * CONEXÃO: Em dispositivos móveis, o mapa se ajusta automaticamente sem
+     *     quebrar o layout.
+     */
+    width: 100%;
+    max-width: 100%;
+    
+    /* CONCEITO: height: auto
+     *     Mantém a proporção do SVG. Se width muda, height ajusta automaticamente
+     *     para manter a proporção definida no viewBox.
+     * 
+     * IMPLEMENTAÇÃO: Previne distorção do mapa.
+     * 
+     * CONEXÃO: O mapa mantém suas proporções corretas em qualquer tamanho de tela.
+     */
+    height: auto;
+    
+    /* CONCEITO: background-color (Fundo do SVG)
+     *     Definimos um fundo branco para o SVG, criando contraste com o fundo
+     *     cinza da página e destacando o mapa.
+     * 
+     * IMPLEMENTAÇÃO: #ffffff é branco puro.
+     * 
+     * CONEXÃO: O mapa fica visualmente destacado como um "card branco" na página.
+     */
+    background-color: #ffffff;
+    
+    /* CONCEITO: border-radius
+     *     Arredonda os cantos do elemento. 8px cria um efeito suave e moderno.
+     * 
+     * IMPLEMENTAÇÃO: Isso arredonda apenas os cantos do container SVG (não afeta
+     *     os elementos internos).
+     * 
+     * CONEXÃO: Dá uma aparência mais polida e moderna à interface.
+     */
+    border-radius: 8px;
+    
+    /* CONCEITO: box-shadow
+     *     Adiciona uma sombra ao redor do elemento, criando profundidade e
+     *     destacando-o da página.
+     * 
+     * IMPLEMENTAÇÃO: 
+     *     - 0 2px 4px: offset horizontal, offset vertical, blur radius
+     *     - rgba(0,0,0,0.1): cor preta com 10% de opacidade
+     * 
+     * CONEXÃO: O efeito de sombra sutil faz o mapa parecer "flutuar" acima da
+     *     página, melhorando a hierarquia visual.
+     */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    /* CONCEITO: cursor
+     *     Define o cursor do mouse quando passa sobre o elemento. 'default'
+     *     mostra a seta normal, mas podemos mudar para indicar interatividade.
+     * 
+     * IMPLEMENTAÇÃO: Não alteramos aqui, mas poderíamos usar 'pointer' se
+     *     quisermos que o mapa pareça clicável.
+     * 
+     * CONEXÃO: Por enquanto, o mapa é apenas visual, então cursor normal é adequado.
+     */
+    cursor: default;
+}
+
+
+/* ============================================================================
+ * CONCEITO: ESTILOS DAS ARESTAS (LINHAS DO GRAFO)
+ * ============================================================================
+ * CONCEITO: Seletores de Classe (.)
+ *     O ponto (.) seleciona elementos pelo atributo 'class'. Diferente de IDs,
+ *     múltiplos elementos podem ter a mesma classe.
+ * 
+ * IMPLEMENTAÇÃO: Estilizamos elementos SVG com a classe 'aresta' (linhas que
+ *     representam as ruas/conexões do grafo).
+ * 
+ * CONEXÃO: As arestas são desenhadas dinamicamente pelo JavaScript com esta
+ *     classe, então esses estilos são aplicados automaticamente.
+ * ============================================================================ */
+
+.aresta {
+    /* CONCEITO: transition
+     *     Define uma transição suave quando propriedades CSS mudam. Se a cor
+     *     ou espessura de uma linha mudar (por exemplo, ao destacar), a mudança
+     *     será animada suavemente em vez de instantânea.
+     * 
+     * IMPLEMENTAÇÃO: 
+     *     - transition: propriedade duração função-timing
+     *     - stroke: cor da linha
+     *     - stroke-width: espessura da linha
+     *     - 0.3s: duração de 0.3 segundos
+     *     - ease: função de timing (começa devagar, acelera, desacelera)
+     * 
+     * CONEXÃO: Quando destacamos uma rota (via JavaScript mudando a cor), a
+     *     mudança será suave e visualmente agradável.
+     */
+    transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    
+    /* CONCEITO: pointer-events
+     *     Define como o elemento interage com eventos do mouse. 'none' faz com
+     *     que cliques passem através do elemento, mas isso não é necessário
+     *     para arestas (elas estão no fundo mesmo).
+     * 
+     * IMPLEMENTAÇÃO: Por padrão, elementos SVG podem receber eventos de mouse.
+     *     Para arestas, isso não é necessário, mas não há problema em deixar
+     *     o padrão.
+     * 
+     * CONEXÃO: Mantém o comportamento padrão - arestas não precisam ser clicáveis.
+     */
+}
+
+
+/* ============================================================================
+ * CONCEITO: ESTILOS DO PESO DAS ARESTAS (Texto de Distância/Custo)
+ * ============================================================================
+ * CONCEITO: Estilização de Texto SVG
+ *     O texto que exibe o peso (distância/custo) de cada aresta precisa ser
+ *     claramente visível e legível, mesmo quando há linhas ou outros elementos
+ *     passando por trás.
+ * 
+ * IMPLEMENTAÇÃO: Estilizamos o elemento <text> que contém o peso da aresta.
+ * 
+ * CONEXÃO: Isso garante que os valores dos pesos sejam facilmente legíveis,
+ * permitindo que o usuário compare visualmente quais rotas são mais curtas
+ * ou mais longas.
+ * ============================================================================ */
+
+/* CONCEITO: .peso-aresta - Classe para Texto do Peso
+ *     Estilizamos especificamente os textos que exibem os pesos das arestas.
+ * 
+ * IMPLEMENTAÇÃO: Definimos propriedades de fonte e cor para garantir
+ * legibilidade.
+ * 
+ * CONEXÃO: O texto dos pesos será estilizado de forma consistente em todo
+ * o mapa, facilitando a leitura e comparação dos valores.
+ */
+.peso-aresta {
+    /* CONCEITO: user-select: none
+     *     Impede que o texto seja selecionado quando o usuário arrasta o mouse
+     *     sobre ele. Isso é útil para textos que são parte da interface visual,
+     *     não conteúdo selecionável.
+     * 
+     * IMPLEMENTAÇÃO: O peso da aresta não pode ser selecionado como texto.
+     * 
+     * CONEXÃO: Evita seleção acidental do texto ao interagir com o mapa,
+     * melhorando a experiência do usuário.
+     */
+    user-select: none;
+    
+    /* CONCEITO: pointer-events: none
+     *     Faz com que o elemento não receba eventos de mouse (cliques passam
+     *     através). Útil para textos que estão sobre elementos interativos.
+     * 
+     * IMPLEMENTAÇÃO: Cliques no texto do peso passam através, evitando
+     * interferência com interações futuras do mapa.
+     * 
+     * CONEXÃO: Garante que a interação com o mapa funcione corretamente mesmo
+     * quando o usuário clica perto dos textos dos pesos.
+     */
+    pointer-events: none;
+    
+    /* CONCEITO: font-family monospace
+     *     Fontes monoespaçadas têm largura fixa para cada caractere, facilitando
+     *     o alinhamento de números e melhorando a consistência visual.
+     * 
+     * IMPLEMENTAÇÃO: Usamos fonte monoespaçada para os números dos pesos.
+     * 
+     * CONEXÃO: Os números ficam alinhados de forma consistente, facilitando
+     * a comparação visual entre diferentes pesos.
+     */
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* CONCEITO: .fundo-peso-aresta - Classe para Fundo do Texto
+ *     O retângulo branco que serve de fundo para o texto do peso.
+ * 
+ * IMPLEMENTAÇÃO: Estilizamos o retângulo de fundo para garantir contraste.
+ * 
+ * CONEXÃO: O fundo branco cria contraste com as linhas e outros elementos,
+ * garantindo que o texto do peso sempre seja legível.
+ */
+.fundo-peso-aresta {
+    /* CONCEITO: pointer-events: none
+     *     O fundo também não deve interferir com eventos de mouse.
+     * 
+     * IMPLEMENTAÇÃO: Cliques passam através do retângulo de fundo.
+     * 
+     * CONEXÃO: Mantém a interatividade do mapa sem interferência do fundo.
+     */
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+ * CONCEITO: ESTILOS DOS VÉRTICES (PONTOS DO GRAFO)
+ * ============================================================================
+ * CONCEITO: Estilização de Elementos SVG Agrupados
+ *     Podemos estilizar grupos SVG (<g>) e seus elementos filhos (círculos,
+ *     textos) usando seletores CSS.
+ * 
+ * IMPLEMENTAÇÃO: Estilizamos o grupo de vértices e elementos dentro dele.
+ * 
+ * CONEXÃO: Os vértices são criados dinamicamente pelo JavaScript como grupos
+ *     contendo um círculo e um texto, então esses estilos se aplicam a eles.
+ * ============================================================================ */
+
+.vertice {
+    /* CONCEITO: cursor: pointer
+     *     Muda o cursor para uma "mão" quando o mouse passa sobre o vértice,
+     *     indicando que o elemento é interativo (mesmo que ainda não seja
+     *     clicável - preparação para futuras funcionalidades).
+     * 
+     * IMPLEMENTAÇÃO: Isso é aplicado ao grupo <g> que contém círculo e texto.
+     * 
+     * CONEXÃO: Melhora a experiência do usuário, sugerindo que os vértices
+     *     podem ser interativos (preparação para futuras melhorias).
+     */
+    cursor: pointer;
+    
+    /* CONCEITO: transition
+     *     Anima mudanças no círculo do vértice (tamanho, cor) suavemente.
+     * 
+     * IMPLEMENTAÇÃO: Transição aplicada ao grupo afeta os elementos filhos.
+     * 
+     * CONEXÃO: Quando destacamos um vértice (aumentando tamanho, mudando cor),
+     *     a mudança será animada de forma suave.
+     */
+    transition: transform 0.2s ease;
+}
+
+/* CONCEITO: Seletor Descendente
+ *     .vertice circle seleciona elementos <circle> que estão DENTRO de um
+ *     elemento com classe 'vertice'. Isso é um seletor descendente (descendant selector).
+ * 
+ * IMPLEMENTAÇÃO: Estilizamos especificamente os círculos dos vértices.
+ * 
+ * CONEXÃO: Os círculos são elementos filhos dos grupos de vértices, então
+ *     precisamos usar o seletor descendente para estilizá-los.
+ */
+.vertice circle {
+    /* CONCEITO: transition para Propriedades SVG
+     *     Definimos transições para propriedades SVG específicas: fill (cor
+     *     de preenchimento) e r (raio).
+     * 
+     * IMPLEMENTAÇÃO: Quando JavaScript muda essas propriedades (ao destacar),
+     *     a mudança será animada.
+     * 
+     * CONEXÃO: Destaques de vértices (origem, destino, intermediários) terão
+     *     animação suave ao mudar de cor ou tamanho.
+     */
+    transition: fill 0.3s ease, r 0.3s ease;
+}
+
+/* CONCEITO: :hover - Pseudo-classe
+ *     :hover é uma pseudo-classe que aplica estilos quando o mouse está SOBRE
+ *     o elemento. É muito útil para feedback visual em elementos interativos.
+ * 
+ * IMPLEMENTAÇÃO: Quando o usuário passa o mouse sobre um vértice, aumentamos
+ *     ligeiramente seu tamanho e escurecemos um pouco.
+ * 
+ * CONEXÃO: Fornece feedback visual imediato ao usuário, indicando que o
+ *     elemento pode ser interativo (melhora UX - User Experience).
+ */
+.vertice:hover circle {
+    /* CONCEITO: transform: scale()
+     *     Transforma o elemento aumentando ou diminuindo seu tamanho. scale(1.1)
+     *     aumenta 10% mantendo a proporção.
+     * 
+     * IMPLEMENTAÇÃO: O círculo cresce ligeiramente quando o mouse passa sobre ele.
+     * 
+     * CONEXÃO: Efeito visual agradável que indica interatividade (preparação
+     *     para futuras funcionalidades de clique).
+     */
+    transform: scale(1.1);
+    
+    /* CONCEITO: filter: brightness()
+     *     Aplica um filtro que altera o brilho do elemento. brightness(1.2)
+     *     aumenta o brilho em 20%.
+     * 
+     * IMPLEMENTAÇÃO: O círculo fica um pouco mais brilhante ao passar o mouse.
+     * 
+     * CONEXÃO: Combina com o scale() para um efeito de destaque agradável.
+     */
+    filter: brightness(1.2);
+}
+
+.vertice text {
+    /* CONCEITO: user-select: none
+     *     Impede que o texto seja selecionado quando o usuário arrasta o mouse
+     *     sobre ele. Isso é útil para elementos que são parte da interface
+     *     visual, não conteúdo selecionável.
+     * 
+     * IMPLEMENTAÇÃO: O nome do vértice não pode ser selecionado como texto.
+     * 
+     * CONEXÃO: Evita seleção acidental de texto ao interagir com o mapa,
+     *     melhorando a experiência do usuário.
+     */
+    user-select: none;
+    
+    /* CONCEITO: pointer-events: none
+     *     Faz com que o elemento não receba eventos de mouse (cliques passam
+     *     através). Útil para textos que estão sobre elementos interativos.
+     * 
+     * IMPLEMENTAÇÃO: Cliques no texto do vértice passam através para o círculo
+     *     abaixo, evitando problemas de interação.
+     * 
+     * CONEXÃO: Garante que a interação funcione corretamente mesmo quando o
+     *     usuário clica no texto ao invés do círculo.
+     */
+    pointer-events: none;
+}
+
+
+/* ============================================================================
+ * CONCEITO: ESTILOS DO CAMINHO DESTACADO (ROTA MAIS CURTA)
+ * ============================================================================
+ * CONCEITO: Estilização de Elementos Dinâmicos
+ *     O JavaScript cria elementos com a classe 'caminho-destacado' quando
+ *     uma rota é calculada. Esses estilos são aplicados automaticamente.
+ * 
+ * IMPLEMENTAÇÃO: Estilizamos as linhas que representam o caminho mais curto.
+ * 
+ * CONEXÃO: Quando o usuário calcula uma rota, essas linhas destacadas aparecem
+ *     no mapa mostrando visualmente o caminho ótimo.
+ * ============================================================================ */
+
+.caminho-destacado {
+    /* CONCEITO: Animação com @keyframes
+     *     Podemos criar animações complexas usando @keyframes. Aqui, criamos
+     *     uma animação de "piscar" ou "pulso" para chamar atenção.
+     * 
+     * IMPLEMENTAÇÃO: 
+     *     - animation: nome duração função-timing iterações
+     *     - pulse: nome da animação (definida abaixo com @keyframes)
+     *     - 2s: duração de 2 segundos por ciclo
+     *     - ease-in-out: acelera e desacelera suavemente
+     *     - infinite: repete infinitamente
+     * 
+     * CONEXÃO: A linha destacada "pulsa" suavemente, chamando atenção para
+     *     a rota calculada sem ser muito intrusivo.
+     */
+    animation: pulse 2s ease-in-out infinite;
+    
+    /* CONCEITO: stroke-linecap
+     *     Define como as extremidades de uma linha SVG são desenhadas.
+     *     'round' cria extremidades arredondadas, mais suaves visualmente.
+     * 
+     * IMPLEMENTAÇÃO: As linhas destacadas têm pontas arredondadas.
+     * 
+     * CONEXÃO: Aparência mais polida e moderna das linhas da rota.
+     */
+    stroke-linecap: round;
+    
+    /* CONCEITO: opacity
+     *     Define a opacidade do elemento (0 = transparente, 1 = totalmente opaco).
+     *     Valores entre 0 e 1 criam transparência parcial.
+     * 
+     * IMPLEMENTAÇÃO: A linha destacada tem 90% de opacidade, criando um leve
+     *     efeito de "brilho" ou "suavidade".
+     * 
+     * CONEXÃO: Permite que o mapa de fundo ainda seja visível através da
+     *     linha destacada, mantendo contexto visual.
+     */
+    opacity: 0.9;
+}
+
+/* CONCEITO: @keyframes - Definição de Animações
+ *     @keyframes define os passos de uma animação. Especificamos como o
+ *     elemento deve estar em diferentes momentos (0%, 50%, 100%).
+ * 
+ * IMPLEMENTAÇÃO: 
+ *     - 0% e 100%: opacidade normal (0.9)
+ *     - 50%: opacidade reduzida (0.6), criando efeito de "pulso"
+ * 
+ * CONEXÃO: A animação faz a linha destacada "pulsar" suavemente, chamando
+ *     atenção sem ser intrusivo.
+ */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.9;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+
+/* ============================================================================
+ * CONCEITO: ESTILOS RESPONSIVOS (MOBILE)
+ * ============================================================================
+ * CONCEITO: Media Queries
+ *     Media queries permitem aplicar estilos diferentes baseados em condições
+ *     (como largura da tela, orientação do dispositivo, etc.). Isso é essencial
+ *     para criar designs responsivos que funcionam em desktop, tablet e mobile.
+ * 
+ * IMPLEMENTAÇÃO: Usamos @media (max-width: ...) para aplicar estilos apenas
+ *     quando a tela é menor que um determinado tamanho.
+ * 
+ * CONEXÃO: Garante que a aplicação seja usável em dispositivos móveis, onde
+ *     o espaço é limitado e os elementos precisam se ajustar.
+ * ============================================================================ */
+
+/* CONCEITO: Breakpoint para Tablets e Mobile
+ *     Quando a largura da tela é menor que 768px (breakpoint do Bootstrap),
+ *     aplicamos estilos específicos para dispositivos móveis.
+ * 
+ * IMPLEMENTAÇÃO: Ajustamos tamanhos de fonte, espaçamentos e dimensões do SVG.
+ * 
+ * CONEXÃO: Em telas pequenas, precisamos otimizar o espaço e garantir
+ *     legibilidade e usabilidade.
+ */
+@media (max-width: 768px) {
+    /* CONCEITO: Ajustar Tamanho do SVG em Mobile
+     *     Em dispositivos móveis, o SVG pode precisar de altura máxima
+     *     menor para caber na tela sem exigir muito scroll.
+     * 
+     * IMPLEMENTAÇÃO: Limitamos a altura máxima do SVG.
+     * 
+     * CONEXÃO: Garante que o mapa seja visível sem precisar rolar muito
+     *     a página em dispositivos móveis.
+     */
+    #mapa-svg {
+        max-height: 400px;
+    }
+    
+    /* CONCEITO: Ajustar Tamanho dos Vértices em Mobile
+     *     Em telas pequenas, vértices muito grandes podem ocupar muito espaço
+     *     e dificultar a visualização do mapa completo.
+     * 
+     * IMPLEMENTAÇÃO: Reduzimos ligeiramente o tamanho padrão dos círculos.
+     * 
+     * CONEXÃO: Permite que mais do mapa seja visível em uma tela pequena,
+     *     melhorando a experiência do usuário.
+     */
+    .vertice circle {
+        /* Nota: O raio é controlado via atributo SVG, então este ajuste
+         * seria mais eficaz via JavaScript, mas deixamos aqui como exemplo
+         * de como poderíamos ajustar outros estilos em mobile.
+         */
+    }
+}
+
+/* ============================================================================
+ * CONCEITO: ESTILOS ADICIONAIS PARA CARDS E ELEMENTOS DA INTERFACE
+ * ============================================================================
+ * CONCEITO: Estilização de Componentes Bootstrap
+ *     Podemos sobrescrever ou complementar estilos do Bootstrap usando
+ *     seletores mais específicos ou !important (use com moderação).
+ * 
+ * IMPLEMENTAÇÃO: Adicionamos pequenos ajustes visuais aos cards e formulários.
+ * 
+ * CONEXÃO: Personaliza a aparência do Bootstrap para nosso projeto específico,
+ *     mantendo a base do framework mas adicionando nossa identidade visual.
+ * ============================================================================ */
+
+/* CONCEITO: Estilizar Cards do Bootstrap
+ *     .card é uma classe do Bootstrap. Podemos adicionar estilos adicionais
+ *     para personalizar a aparência.
+ * 
+ * IMPLEMENTAÇÃO: Adicionamos sombra e borda arredondada aos cards.
+ * 
+ * CONEXÃO: Melhora a hierarquia visual e destaca os cards na página.
+ */
+.card {
+    /* CONCEITO: box-shadow mais pronunciada
+     *     Sombra um pouco mais visível que a padrão do Bootstrap, criando
+     *     mais profundidade.
+     * 
+     * IMPLEMENTAÇÃO: Sombra com blur maior e opacidade um pouco maior.
+     * 
+     * CONEXÃO: Cards destacam-se mais da página, melhorando a hierarquia visual.
+     */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    /* CONCEITO: border-radius
+     *     Arredonda os cantos do card, alinhado com o estilo moderno do SVG.
+     * 
+     * IMPLEMENTAÇÃO: 8px de raio de borda.
+     * 
+     * CONEXÃO: Mantém consistência visual com outros elementos arredondados
+     *     da página.
+     */
+    border-radius: 8px;
+}
+
+/* CONCEITO: Estilizar Inputs do Formulário
+ *     Podemos personalizar os campos de formulário do Bootstrap para melhorar
+ *     a aparência e usabilidade.
+ * 
+ * IMPLEMENTAÇÃO: Adicionamos transições e ajustes visuais aos inputs.
+ * 
+ * CONEXÃO: Melhora o feedback visual quando o usuário interage com os campos
+ *     do formulário (foco, hover).
+ */
+.form-select,
+.form-control {
+    /* CONCEITO: transition para inputs
+     *     Anima mudanças de cor da borda quando o input recebe foco.
+     * 
+     * IMPLEMENTAÇÃO: Transição suave para a propriedade border-color.
+     * 
+     * CONEXÃO: Feedback visual suave quando o usuário clica em um campo,
+     *     melhorando a experiência do usuário.
+     */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* CONCEITO: :focus - Pseudo-classe de Foco
+ *     :focus aplica estilos quando o elemento recebe foco (geralmente quando
+ *     o usuário clica nele ou navega até ele com Tab).
+ * 
+ * IMPLEMENTAÇÃO: Destacamos o input quando ele recebe foco, mudando a cor
+ *     da borda e adicionando uma sombra sutil.
+ * 
+ * CONEXÃO: Feedback visual claro indicando qual campo está ativo, melhorando
+ *     a acessibilidade e UX.
+ */
+.form-select:focus,
+.form-control:focus {
+    /* CONCEITO: border-color e box-shadow no foco
+     *     Mudamos a cor da borda para azul (cor primária do Bootstrap) e
+     *     adicionamos uma sombra que "brilha" ao redor do input.
+     * 
+     * IMPLEMENTAÇÃO: 
+     *     - border-color: cor primária do Bootstrap (#0d6efd)
+     *     - box-shadow: sombra azul sutil com blur
+     * 
+     * CONEXÃO: Indica claramente qual campo está ativo, facilitando o uso
+     *     da aplicação, especialmente para usuários com dificuldades motoras.
+     */
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* ============================================================================
+ * CONCEITO: UTILITÁRIOS E AJUSTES FINAIS
+ * ============================================================================
+ * CONCEITO: Classes Utilitárias Customizadas
+ *     Podemos criar classes CSS utilitárias que podem ser aplicadas a qualquer
+ *     elemento para efeitos específicos, sem precisar duplicar código.
+ * 
+ * IMPLEMENTAÇÃO: Criamos uma classe para código/resultados formatados.
+ * 
+ * CONEXÃO: Facilita a formatação consistente de elementos como códigos e
+ *     resultados no HTML.
+ * ============================================================================ */
+
+/* CONCEITO: Estilizar Elementos <code>
+ *     <code> é usado para exibir código ou valores formatados. Personalizamos
+ *     sua aparência para destacá-lo na interface.
+ * 
+ * IMPLEMENTAÇÃO: Fundo cinza claro, borda, padding e fonte monoespaçada.
+ * 
+ * CONEXÃO: Quando exibimos o caminho calculado (ex: "A → B → C"), o elemento
+ *     <code> formata esse texto de forma destacada e legível.
+ */
+code {
+    /* CONCEITO: font-family monospace
+     *     Fontes monoespaçadas têm largura fixa para cada caractere, facilitando
+     *     a leitura de código e valores alinhados.
+     * 
+     * IMPLEMENTAÇÃO: Fornecemos várias opções de fontes monoespaçadas.
+     * 
+     * CONEXÃO: O caminho formatado (ex: "A → B → C") fica mais legível e
+     *     profissional com fonte monoespaçada.
+     */
+    font-family: 'Courier New', Courier, monospace;
+    
+    /* CONCEITO: background-color e padding
+     *     Fundo cinza claro e padding interno criam um "destaque" visual
+     *     para o código, similar a um bloco de código.
+     * 
+     * IMPLEMENTAÇÃO: Fundo #f8f9fa (cinza muito claro) e padding de 2px 6px.
+     * 
+     * CONEXÃO: O caminho destacado no resultado fica visualmente separado
+     *     do resto do texto, facilitando a leitura.
+     */
+    background-color: #f8f9fa;
+    padding: 2px 6px;
+    
+    /* CONCEITO: border-radius
+     *     Bordas arredondadas no código, mantendo consistência visual.
+     * 
+     * IMPLEMENTAÇÃO: 4px de raio.
+     * 
+     * CONEXÃO: Alinhado com o design geral da página (tudo tem bordas
+     *     arredondadas).
+     */
+    border-radius: 4px;
+    
+    /* CONCEITO: color
+     *     Cor do texto do código. Usamos a cor primária do Bootstrap para
+     *     destacar ainda mais.
+     * 
+     * IMPLEMENTAÇÃO: Azul primário (#0d6efd).
+     * 
+     * CONEXÃO: O caminho calculado fica destacado em azul, chamando atenção
+     *     para o resultado importante.
+     */
+    color: #0d6efd;
+}
+

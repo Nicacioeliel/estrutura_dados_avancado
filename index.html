@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!--
+    ============================================================================
+    ROTASAPP - FRONTEND (HTML)
+    ============================================================================
+    
+    DESCRIÇÃO GERAL:
+        Este é o arquivo HTML principal da aplicação RotasApp. Ele define a
+        estrutura visual da página e carrega os scripts JavaScript que fazem
+        a interação com o backend Flask.
+    
+    ESTRUTURA HTML:
+        - <head>: Metadados, estilos e scripts (Bootstrap, CSS customizado)
+        - <body>: Conteúdo visível da página (formulário, mapa SVG)
+    
+    CONCEITO: HTML (HyperText Markup Language)
+        HTML é uma linguagem de marcação que define a ESTRUTURA de uma página
+        web. Não é uma linguagem de programação, mas sim de marcação. Cada
+        elemento HTML é uma "etiqueta" que descreve o tipo de conteúdo.
+    
+    CONEXÃO: Este arquivo é servido pelo Flask quando o usuário acessa
+    http://localhost:5000/. O navegador carrega este HTML e depois executa
+    os scripts JavaScript que fazem requisições para as APIs do backend.
+    ============================================================================
+    -->
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RotasApp - Simulação de App de Rotas</title>
+    
+    <!--
+    ============================================================================
+    CONCEITO: Bootstrap (Framework CSS)
+    ============================================================================
+    Bootstrap é um framework CSS (Cascading Style Sheets) que fornece classes
+    prontas para criar interfaces bonitas e responsivas rapidamente.
+    
+    IMPLEMENTAÇÃO: Carregamos Bootstrap via CDN (Content Delivery Network),
+    que é um servidor externo que fornece os arquivos CSS e JavaScript do
+    Bootstrap. Isso evita ter que baixar e hospedar os arquivos localmente.
+    
+    CONEXÃO: Usaremos classes Bootstrap como "container", "btn", "form-control"
+    para estilizar nossos elementos HTML sem escrever CSS customizado do zero.
+    ============================================================================
+    -->
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!--
+    ============================================================================
+    CONCEITO: CSS Customizado
+    ============================================================================
+    Além do Bootstrap, vamos carregar nosso próprio arquivo CSS (style.css)
+    para estilizar elementos específicos da aplicação, como o mapa SVG.
+    
+    IMPLEMENTAÇÃO: O atributo 'rel="stylesheet"' indica que este é um arquivo
+    de estilo que será aplicado ao HTML.
+    
+    CONEXÃO: Este CSS será usado para estilizar o SVG e elementos da interface
+    que não têm classes Bootstrap adequadas.
+    ============================================================================
+    -->
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--
+    ============================================================================
+    CONCEITO: Container Bootstrap
+    ============================================================================
+    A classe "container" do Bootstrap cria um container centralizado com
+    largura máxima responsiva. Isso faz com que o conteúdo não ocupe toda a
+    largura da tela em telas grandes, melhorando a legibilidade.
+    
+    IMPLEMENTAÇÃO: Bootstrap aplica automaticamente padding e margens para
+    centralizar o conteúdo.
+    
+    CONEXÃO: Todo o conteúdo da página ficará dentro deste container, que será
+    estilizado pelo Bootstrap para ficar visualmente agradável.
+    ============================================================================
+    -->
+    
+    <div class="container my-5">
+        <!--
+        ========================================================================
+        CONCEITO: Título da Página (Heading)
+        ========================================================================
+        <h1> é a tag HTML para o título principal da página. É a hierarquia
+        mais alta de cabeçalhos (h1 > h2 > h3 > ... > h6).
+        
+        IMPLEMENTAÇÃO: Classes Bootstrap "text-center" e "mb-4":
+        - text-center: Centraliza o texto
+        - mb-4: Adiciona margem inferior (margin-bottom)
+        
+        CONEXÃO: Este título aparece no topo da página, identificando a
+        aplicação para o usuário.
+        ========================================================================
+        -->
+        
+        <h1 class="text-center mb-4">
+            <span class="text-primary">🗺️</span> RotasApp
+            <small class="text-muted d-block mt-2 fs-6">
+                Simulação de App de Rotas - Caminho Mais Curto (Dijkstra)
+            </small>
+        </h1>
+        
+        <!--
+        ========================================================================
+        CONCEITO: Formulário HTML
+        ========================================================================
+        <form> é a tag HTML que agrupa elementos de entrada de dados (inputs).
+        Quando o usuário submete um formulário (botão submit), podemos capturar
+        os valores digitados/selecionados via JavaScript.
+        
+        IMPLEMENTAÇÃO: O atributo "id" identifica unicamente este elemento.
+        Usaremos este ID no JavaScript para capturar os dados do formulário.
+        
+        CONEXÃO: Quando o usuário seleciona origem e destino e clica em
+        "Calcular Rota", o JavaScript captura esses valores e faz uma
+        requisição para /api/caminho-mais-curto.
+        ========================================================================
+        -->
+        
+        <div class="row">
+            <!-- Coluna do Formulário -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">📍 Selecionar Rota</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="form-rota">
+                            <!--
+                            ====================================================
+                            CONCEITO: Elemento Select (Dropdown)
+                            ====================================================
+                            <select> cria um menu dropdown onde o usuário pode
+                            escolher uma opção de uma lista.
+                            
+                            IMPLEMENTAÇÃO:
+                            - <select>: Elemento que cria o dropdown
+                            - <option>: Cada opção disponível no dropdown
+                            - Atributo "value": Valor que será enviado quando
+                              o formulário for submetido
+                            - Atributo "id": Identificador único para acesso
+                              via JavaScript (document.getElementById)
+                            
+                            CONEXÃO: Estes selects serão preenchidos
+                            dinamicamente via JavaScript após receber o grafo
+                            da API /api/mapa-completo. O JavaScript lê os
+                            vértices do grafo e cria opções para cada um.
+                            ====================================================
+                            -->
+                            
+                            <div class="mb-3">
+                                <label for="partida" class="form-label">
+                                    <strong>Origem:</strong>
+                                </label>
+                                <select class="form-select" id="partida" name="partida" required>
+                                    <option value="">Selecione o ponto de partida...</option>
+                                    <!--
+                                    NOTA: As opções serão preenchidas dinamicamente
+                                    via JavaScript quando o mapa carregar.
+                                    -->
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="chegada" class="form-label">
+                                    <strong>Destino:</strong>
+                                </label>
+                                <select class="form-select" id="chegada" name="chegada" required>
+                                    <option value="">Selecione o ponto de destino...</option>
+                                    <!--
+                                    NOTA: As opções serão preenchidas dinamicamente
+                                    via JavaScript quando o mapa carregar.
+                                    -->
+                                </select>
+                            </div>
+                            
+                            <!--
+                            ====================================================
+                            CONCEITO: Botão Submit
+                            ====================================================
+                            <button type="submit"> cria um botão que, quando
+                            clicado, dispara o evento "submit" do formulário.
+                            
+                            IMPLEMENTAÇÃO:
+                            - type="submit": Especifica que é um botão de envio
+                            - Classes Bootstrap: "btn", "btn-primary", "w-100"
+                              estilizam o botão (azul, ocupando toda a largura)
+                            
+                            CONEXÃO: Quando o usuário clica neste botão, o
+                            JavaScript intercepta o evento "submit" do formulário,
+                            previne o comportamento padrão (recarregar página),
+                            captura os valores de origem e destino, e chama a
+                            API /api/caminho-mais-curto.
+                            ====================================================
+                            -->
+                            
+                            <button type="submit" class="btn btn-primary w-100">
+                                🚀 Calcular Rota Mais Curta
+                            </button>
+                        </form>
+                        
+                        <!--
+                        ====================================================
+                        CONCEITO: Área de Resultados
+                        ====================================================
+                        <div id="resultado"> é uma área reservada para exibir
+                        os resultados do cálculo da rota.
+                        
+                        IMPLEMENTAÇÃO: Inicialmente vazia, será preenchida
+                        dinamicamente via JavaScript quando a rota for calculada.
+                        
+                        CONEXÃO: Após receber a resposta da API
+                        /api/caminho-mais-curto, o JavaScript preenche esta
+                        div com informações sobre o caminho e a distância total.
+                        ====================================================
+                        -->
+                        
+                        <div id="resultado" class="mt-4"></div>
+                    </div>
+                </div>
+                
+                <!--
+                ============================================================
+                CONCEITO: Informações Adicionais
+                ============================================================
+                Esta seção exibe informações sobre os vértices e arestas
+                do grafo, ajudando o usuário a entender a estrutura do mapa.
+                
+                IMPLEMENTAÇÃO: Será preenchida dinamicamente via JavaScript
+                após carregar o mapa.
+                
+                CONEXÃO: O JavaScript preenche estas informações quando
+                recebe os dados da API /api/mapa-completo.
+                ============================================================
+                -->
+                
+                <div class="card mt-3">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0">ℹ️ Informações do Mapa</h6>
+                    </div>
+                    <div class="card-body">
+                        <div id="info-mapa">
+                            <p class="text-muted small">Carregando informações...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Coluna do Mapa SVG -->
+            <div class="col-md-8">
+                <!--
+                ============================================================
+                CONCEITO: Card Bootstrap
+                ============================================================
+                Card é um componente Bootstrap que cria uma caixa com borda
+                e sombra, perfeita para agrupar conteúdo relacionado.
+                
+                IMPLEMENTAÇÃO: Classes Bootstrap:
+                - card: Cria o container do card
+                - card-header: Cabeçalho do card
+                - card-body: Corpo do card (onde fica o conteúdo principal)
+                
+                CONEXÃO: Este card contém o mapa SVG que será desenhado
+                dinamicamente via JavaScript.
+                ============================================================
+                -->
+                
+                <div class="card">
+                    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">🗺️ Mapa de Rotas</h5>
+                        <button id="btn-limpar" class="btn btn-sm btn-light">
+                            🔄 Limpar Rota
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!--
+                        ============================================================
+                        CONCEITO: SVG (Scalable Vector Graphics)
+                        ============================================================
+                        SVG é um formato de imagem vetorial baseado em XML.
+                        Diferente de imagens raster (PNG, JPG), SVG é composto
+                        por elementos vetoriais (linhas, círculos, polígonos)
+                        que podem ser criados e manipulados dinamicamente via
+                        JavaScript sem perder qualidade ao redimensionar.
+                        
+                        ESTRUTURA DE DADOS: SVG é estruturado como uma árvore
+                        DOM (Document Object Model), onde cada elemento gráfico
+                        (<line>, <circle>, <text>) é um nó da árvore.
+                        
+                        IMPLEMENTAÇÃO:
+                        - <svg>: Container raiz do gráfico vetorial
+                        - width e height: Dimensões do canvas SVG (800x500 px)
+                        - viewBox: Define o sistema de coordenadas e área visível
+                          (formato: "minX minY largura altura")
+                        - id: Identificador único para acesso via JavaScript
+                        
+                        CONEXÃO: Este SVG será desenhado dinamicamente via
+                        JavaScript. Quando a página carregar, o JavaScript:
+                        1. Chama /api/mapa-completo
+                        2. Recebe o grafo e as coordenadas
+                        3. Desenha todas as arestas (linhas) e vértices (círculos)
+                        4. Quando o usuário calcula uma rota, destaca o caminho
+                        
+                        ELEMENTOS SVG QUE SERÃO CRIADOS DINAMICAMENTE:
+                        - <line>: Linhas representando as arestas (ruas)
+                        - <circle>: Círculos representando os vértices (pontos)
+                        - <text>: Textos com os nomes dos vértices
+                        - <path>: Caminho destacado da rota mais curta
+                        ============================================================
+                        -->
+                        
+                        <svg id="mapa-svg" width="800" height="500" viewBox="0 0 800 500">
+                            <!--
+                            NOTA: Este SVG será preenchido dinamicamente via JavaScript.
+                            Todos os elementos (<line>, <circle>, <text>) serão criados
+                            pelo JavaScript quando o mapa carregar.
+                            -->
+                            
+                            <!-- Grupo para arestas (ruas) - desenhadas primeiro (fundo) -->
+                            <g id="arestas-grupo"></g>
+                            
+                            <!-- Grupo para caminho destacado (rota mais curta) -->
+                            <g id="caminho-destacado-grupo"></g>
+                            
+                            <!-- Grupo para vértices (pontos) - desenhados por último (sobreposto) -->
+                            <g id="vertices-grupo"></g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!--
+    ============================================================================
+    CONCEITO: Scripts JavaScript
+    ============================================================================
+    <script> é a tag HTML que carrega e executa código JavaScript.
+    
+    ORDEM DE CARREGAMENTO:
+    1. Bootstrap JS (para funcionalidades interativas do Bootstrap)
+    2. main.js (nosso script customizado com toda a lógica da aplicação)
+    
+    IMPLEMENTAÇÃO: Scripts são carregados no final do <body> para garantir
+    que todos os elementos HTML já foram carregados antes de executar o
+    JavaScript (evita erros de "elemento não encontrado").
+    
+    CONEXÃO: O script main.js é onde toda a mágica acontece:
+    - Carrega o mapa da API /api/mapa-completo
+    - Desenha o mapa no SVG
+    - Intercepta o formulário e calcula rotas via /api/caminho-mais-curto
+    - Destaca o caminho mais curto no mapa
+    ============================================================================
+    -->
+    
+    <!-- Bootstrap JS (para funcionalidades interativas) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script principal da aplicação -->
+    <script src="main.js"></script>
+</body>
+</html>
+

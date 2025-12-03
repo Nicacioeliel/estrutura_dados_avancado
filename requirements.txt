@@ -1,0 +1,36 @@
+# ============================================================================
+# ROTASAPP - DEPENDÊNCIAS PYTHON
+# ============================================================================
+# 
+# DESCRIÇÃO:
+#     Este arquivo lista todas as dependências Python necessárias para
+#     executar o backend Flask da aplicação RotasApp.
+# 
+# CONCEITO: requirements.txt
+#     O arquivo requirements.txt é uma convenção em projetos Python para
+#     listar dependências externas (bibliotecas) que o projeto precisa.
+#     Isso permite que outros desenvolvedores instalem facilmente todas
+#     as dependências necessárias com um único comando:
+# 
+#     pip install -r requirements.txt
+# 
+# INSTALAÇÃO:
+#     1. Certifique-se de ter Python 3.7+ instalado
+#     2. Crie um ambiente virtual (recomendado):
+#        python -m venv venv
+#     3. Ative o ambiente virtual:
+#        - Windows: venv\Scripts\activate
+#        - Linux/Mac: source venv/bin/activate
+#     4. Instale as dependências:
+#        pip install -r requirements.txt
+# 
+# DEPENDÊNCIAS:
+#     - Flask: Framework web para Python, usado para criar APIs REST
+#     - flask-cors: Extensão do Flask que habilita CORS (Cross-Origin
+#       Resource Sharing), necessário para permitir requisições do frontend
+#       JavaScript para o backend Flask
+# ============================================================================
+
+Flask==3.0.0
+flask-cors==4.0.0
+
